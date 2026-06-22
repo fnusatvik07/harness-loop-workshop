@@ -334,7 +334,7 @@ html.js .reveal.in{opacity:1;transform:none}
       <div class="hero-badges reveal">
         <span class="pill free"><span class="dot"></span> Free live workshop</span>
         <span class="pill"><span class="dot"></span> 90 minutes</span>
-        <span class="pill"><span class="dot"></span> Saturday, 8:00 AM IST</span>
+        <span class="pill"><span class="dot"></span> Saturday, 8:00 PM IST</span>
         <span class="pill"><span class="dot"></span> Live on Zoom</span>
       </div>
       <h1 class="reveal d1">The Loop is the<br><span class="grad-text">New Prompt.</span></h1>
@@ -534,7 +534,7 @@ html.js .reveal.in{opacity:1;transform:none}
   <div class="wrap">
     <div class="final reveal">
       <h2>Stop typing prompts.<br>Start <span class="grad-text">designing loops.</span></h2>
-      <p>Saturday, 8:00 AM IST. 90 minutes live on Zoom. Free, with live Q&amp;A. Seats are limited, so bring questions.</p>
+      <p>Saturday, 8:00 PM IST. 90 minutes live on Zoom. Free, with live Q&amp;A. Seats are limited, so bring questions.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://topmate.io/datasense/2167070" target="_blank" rel="noopener">
           Reserve my free seat
@@ -607,29 +607,18 @@ if('IntersectionObserver' in window){
 
 // professional terminal typewriter
 (function(){
-  const el=document.getElementById('typed');
+  var el=document.getElementById('typed');
   if(!el) return;
-  const phrases=[
-    "the loop is the new prompt",
-    "Agent = Model + Harness",
-    "run agents while you sleep",
-    "heartbeat · cron · hook · goal"
-  ];
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=phrases[0];return;}
-  let p=0,c=0,deleting=false;
-  function tick(){
-    const word=phrases[p];
-    el.textContent=word.slice(0,c);
-    if(!deleting){
-      c++;
-      if(c>word.length){deleting=true;return setTimeout(tick,1500);}
-    }else{
-      c--;
-      if(c<0){deleting=false;p=(p+1)%phrases.length;c=0;return setTimeout(tick,280);}
-    }
-    setTimeout(tick, deleting?34:68);
-  }
-  tick();
+  var text="the loop is the new prompt";
+  el.textContent=text; // always visible, even if the script is interrupted
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // type once, then leave it on screen forever (no deleting, no looping)
+  el.textContent="";
+  var c=0;
+  (function type(){
+    el.textContent=text.slice(0,c);
+    if(c<text.length){c++;setTimeout(type,70);}
+  })();
 })();
 
 // gentle pointer parallax, only on precise pointers
